@@ -101,7 +101,7 @@
             bindings = <
 &kp GRAVE              &kp N1  &kp N2  &kp N3    &kp N4    &kp N5                               &kp N6               &kp N7     &kp N8                      &kp N9   &kp N0    &kp EQUAL
 &kp TAB                &kp Q   &kp W   &kp E     &kp R     &kp T                                &kp Y                &kp U      &kp I                       &kp O    &kp P     &kp MINUS
-&hold_tap_mo_kp 2 ESC  &kp A   &kp S   &kp D     &kp F     &hold_tap_mo_kp 3 G                  &hold_tap_mo_kp 4 H  &kp J      &kp K                       &kp L    &kp SEMI  &hold_tap_mo_kp 2 SQT
+&hold_tap_mo_kp 2 ESC  &kp A   &kp S   &kp D     &kp F     &hold_tap_mo_kp 3 G                  &kp H                &kp J      &kp K                       &kp L    &kp SEMI  &hold_tap_mo_kp 2 SQT
 &kp LSHFT              &kp Z   &kp X   &kp C     &kp V     &kp B                &none    &none  &kp N                &kp M      &kp COMMA                   &kp DOT  &kp FSLH  &kp RSHFT
                                        &kp LALT  &kp LGUI  &kp SPACE            &none    &none  &kp BACKSPACE        &kp ENTER  &hold_tap_mo_kp 5 DELETE
             >;
