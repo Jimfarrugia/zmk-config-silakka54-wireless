@@ -90,7 +90,7 @@ layers:
   - D
   - F
   - {t: G, h: Numpad}
-  - {t: H, h: Nav}
+  - H
   - J
   - K
   - L
