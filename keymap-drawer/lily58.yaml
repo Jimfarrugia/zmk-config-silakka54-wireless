@@ -297,11 +297,11 @@ layers:
   - {t: ▽, type: trans}
   Control:
   - BT clear
-  - BT 0
   - BT 1
   - BT 2
   - BT 3
   - BT 4
+  - BT 5
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
