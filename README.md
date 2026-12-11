@@ -17,7 +17,7 @@ This drawing is redrawn automatically by [keymap-drawer](https://github.com/caks
 | **Symbols** | Hold Esc or ' (quote). |
 | **Numpad** | Hold G (right hand). |
 | **Nav** | Hold H (left hand). |
-| **Control** | Hold the Delete thumb key: Bluetooth, media, brightness, Caps Lock. |
+| **Control** | Hold the Delete thumb key: Bluetooth, media, brightness, Caps Lock. See [Fixing Bluetooth connection problems](#fixing-bluetooth-connection-problems). |
 
 ## Printable cheatsheets
 
@@ -34,6 +34,64 @@ Every push builds new firmware with GitHub Actions.
 1. Open the **Actions** tab and select the latest **Build** run.
 2. Download the `firmware` file at the bottom of the run summary and unzip it.
 3. Flash each half: plug it in by USB, double-tap the reset button so it appears as a drive, then copy across that half's `.uf2` file (`lily58_left…` or `lily58_right…`).
+
+## Fixing Bluetooth connection problems
+
+### Reading the screen
+
+The left half's nice!view shows the five Bluetooth profiles, numbered **1–5**.
+
+| On screen | Meaning |
+| --- | --- |
+| Filled dot | The profile you're on |
+| Solid circle | Saved pairing, connected |
+| Dashed circle | Saved pairing, not connected |
+| No circle | Empty profile, ready to pair |
+
+The icon in the top-left corner is for the profile you're on: **Wi-Fi symbol** = connected, **✕** = has a saved pairing but isn't connected, **gear** = empty and ready to pair.
+
+### Bluetooth keys
+
+Hold the **Del** thumb key (Control layer), then press:
+
+| Key | Action |
+| --- | --- |
+| **1** – **5** | Switch to that profile (same numbers as the screen) |
+| **`** (top-left) | Clear the saved pairing on the profile you're on |
+| **=** (top-right) | Clear **all** profiles. Every computer will need pairing again. Avoid unless everything is broken. |
+
+### A computer won't connect, or keeps connecting and disconnecting
+
+This usually means the keyboard and the computer disagree about their saved pairing: one side still has it and the other has lost or replaced it. Clear it on **both** sides, then pair fresh:
+
+1. **On the computer:** remove or forget every "Lily58" entry in its Bluetooth settings.
+2. **On the keyboard:** hold Del + the profile's number to select it, then hold Del + **`** to clear it. The circle disappears and the top-left icon becomes a gear.
+3. If a failed attempt left a circle on another profile you don't use, select it and clear it the same way.
+4. Select the profile you want to use for this computer again (hold Del + its number).
+5. **On the computer:** turn Bluetooth off and on, then pair with "Lily58".
+
+Other computers on other profiles aren't affected. Don't use Del + **=** for this.
+
+### If that doesn't work
+
+- **Windows:** restart, then try again. If the keyboard still won't pair, open Device Manager, choose *View → Show hidden devices*, delete any "Lily58" entries under *Bluetooth*, and pair again. Some work-managed Windows PCs only pair with passkey entry (`CONFIG_ZMK_BLE_PASSKEY_ENTRY=y` in `config/lily58.conf`).
+- **macOS:** remove the keyboard in Bluetooth settings, clear the profile on the keyboard, then pair again.
+- **Linux:** in a terminal, `bluetoothctl devices` lists the keyboard's address. Run `bluetoothctl remove <address>`, then pair again.
+- **Intel or Realtek Bluetooth (common in laptops), or older Intel Macs:** ZMK suggests adding `CONFIG_BT_CTLR_PHY_2M=n` to `config/lily58.conf` if pairing or connections stay unreliable.
+
+### Last resort: the halves won't talk to each other
+
+If the two halves stop connecting to each other, both need their saved settings wiped with ZMK's `settings_reset` firmware. This erases **all** Bluetooth profiles, so every computer will need pairing again.
+
+1. Add a reset build to `build.yaml` (it isn't built at the moment):
+   ```yaml
+     - board: nice_nano_v2
+       shield: settings_reset
+   ```
+2. Flash `settings_reset` to **both** halves, then flash the normal left and right firmware again.
+3. Remove "Lily58" from every computer and pair again.
+
+More detail: [ZMK connection troubleshooting](https://zmk.dev/docs/troubleshooting/connection-issues).
 
 ## Changing the keymap
 
