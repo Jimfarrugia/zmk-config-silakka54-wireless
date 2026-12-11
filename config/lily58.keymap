@@ -144,12 +144,13 @@
 
         control {
             // ---------------------------------------------------------------------------------------------------
-            // | BT CLR  |  BT0  |  BT1  |  BT2  |  BT3  |  BT4  |   |       |       |       |       |       | BT CLR ALL |
+            // | BT CLR  |  BT1  |  BT2  |  BT3  |  BT4  |  BT5  |   |       |       |       |       |       | BT CLR ALL |
             // |         |       |       |       |       |       |   |       |       |       |       |       |            |
             // |  CAPS   |       | BRI - | BRI + |       |       |   |       |       |       |       |       |            |
             // |         | MUTE  | VOL - | VOL + | PLAY  |       |   |       |       |       |       |       |  USERNAME  |
             //                           |       |       |       |   |       |       | held  |
             // Hold the DEL thumb key (works on base and HRM off).
+            // BT1-BT5 = Bluetooth profiles 1-5 as numbered on the nice!view (BT_SEL 0-4).
 
             display-name = "CONTROL";
             bindings = <

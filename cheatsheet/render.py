@@ -172,7 +172,7 @@ def legend(b, li):
         verb = {"&mo": "", "&tog": "Toggle\n", "&to": "To\n", "&sl": "One-shot\n"}[beh]
         return verb + TITLE[int(args[0])], "", "normal"
     if beh == "&bt" and args[0] == "BT_SEL":
-        return f"BT {args[1]}", "", "normal"
+        return f"BT {int(args[1]) + 1}", "", "normal"  # profiles are numbered 1-5 on the nice!view
     if beh in HOLD_TAPS and len(args) == 2:
         hold_b, tap_b = HOLD_TAPS[beh]
         tap = legend([tap_b, args[1]], li)[0]
